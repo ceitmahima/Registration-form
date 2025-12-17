@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sports Registration Form</title>
+
+  <!-- include existing stylesheet -->
+  <link rel="stylesheet" href="skin.css">
+
+  <!-- small, self-contained styling for layout + Olympic-themed look -->
+  <style>
+    :root{
+      --card-bg: rgba(255,255,255,0.95);
+      --accent: #0b5ed7;
+      --muted: #666;
+      --ring-size: 18px;
+    }
+
+    html,body{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif;background:
+      radial-gradient(circle at 10% 10%, rgba(11,94,215,0.08), transparent 10%),
+      radial-gradient(circle at 90% 90%, rgba(217,72,89,0.06), transparent 12%),
+      linear-gradient(180deg,#f2fbff 0%,#eef7f4 100%);}
+
+    /* center the form */
+    .page{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      width: 420px;
+      background:var(--card-bg);
+      border-radius:12px;
+      box-shadow: 0 8px 30px rgba(16,24,40,0.12);
+      padding:22px;
+      border: 1px solid rgba(0,0,0,0.05);
+      text-align:left;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:12px;
+    }
+
+    .rings{display:flex;gap:6px;align-items:center}
+    .ring{
+      width:var(--ring-size);height:var(--ring-size);
+      border-radius:50%;
+      border:3px solid;
+      box-shadow: 0 2px 6px rgba(11,94,215,0.08) inset;
+      transform-origin:center;
+      animation: pulse 2200ms ease-in-out infinite;
+    }
+    .ring:nth-child(1){ border-color:#0081C8; animation-delay:0s } /* blue */
+    .ring:nth-child(2){ border-color:#000; animation-delay:0.12s }     /* black */
+    .ring:nth-child(3){ border-color:#EF4135; animation-delay:0.24s }  /* red */
+    .ring:nth-child(4){ border-color:#FFCD00; animation-delay:0.36s }  /* yellow */
+    .ring:nth-child(5){ border-color:#1B9E57; animation-delay:0.48s }  /* green */
+
+    @keyframes pulse {
+      0%   { transform: scale(1); opacity:0.9; }
+      50%  { transform: scale(1.08); opacity:1; }
+      100% { transform: scale(1); opacity:0.9; }
+    }
+
+    h2{margin:0;font-size:20px;color:#073b6b}
+    p.subtitle{margin:6px 0 18px;color:var(--muted);font-size:13px}
+
+    form{display:grid;gap:10px}
+    label{font-size:13px;color:#234;display:block;margin-bottom:4px}
+    input[type="text"], input[type="number"], input[type="email"], input[type="tel"], select{
+      width:100%; padding:8px 10px; border-radius:6px; border:1px solid #d6dceb; background:#fff;
+      box-sizing:border-box; font-size:14px;
+    }
+    .row{display:flex;gap:10px}
+    .row .col{flex:1}
+
+    .gender{display:flex;gap:12px;align-items:center}
+    .gender input{margin-right:6px}
+
+    .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
+    .btn{
+      padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600;
+      box-shadow: 0 4px 10px rgba(11,94,215,0.08);
+    }
+    .btn.primary{background:linear-gradient(90deg,#0b66d6,#2fb1ff);color:#fff}
+    .btn.ghost{background:transparent;border:1px solid #cfd8e6;color:#234}
+
+    .note{font-size:12px;color:#6b7280;margin-top:8px;text-align:center}
+
+    /* responsive */
+    @media (max-width:460px){
+      .card{width:100%;padding:16px;border-radius:10px}
+      .rings{gap:4px}
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card" role="region" aria-label="Sports registration form">
+      <div class="brand">
+        <div class="rings" aria-hidden="true">
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+          <span class="ring"></span>
+        </div>
+        <div>
+          <h2>Olympic Sports Registration</h2>
+          <p class="subtitle">Join the event — compete, celebrate, and be inspired.</p>
+        </div>
+      </div>
+
+      <form>
+        <div>
+          <label for="fullname">Full Name</label>
+          <input id="fullname" type="text" name="fullname" required>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="age">Age</label>
+            <input id="age" type="number" name="age" required>
+          </div>
+          <div class="col">
+            <label>Gender</label>
+            <div class="gender" role="radiogroup" aria-label="Gender">
+              <label><input type="radio" name="gender" value="male"> Male</label>
+              <label><input type="radio" name="gender" value="female"> Female</label>
+              <label><input type="radio" name="gender" value="other"> Other</label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="sport">Select Sport</label>
+          <select id="sport" name="sport">
+            <option>Cricket</option>
+            <option>Football</option>
+            <option>Badminton</option>
+            <option>Basketball</option>
+            <option>Volleyball</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="col">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" required>
+          </div>
+          <div class="col">
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="tel" name="phone">
+          </div>
+        </div>
+
+        <div class="actions">
+          <input class="btn ghost" type="reset" value="Clear">
+          <input class="btn primary" type="submit" value="Register">
+        </div>
+
+        <p class="note">By registering you agree to event rules and code of conduct.</p>
+      </form>
+    </div>
+  </div>
+</body>
